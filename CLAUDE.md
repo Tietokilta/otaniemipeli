@@ -22,9 +22,9 @@ pnpm dev
 pnpm generate:types
 
 # Linting and formatting
-pnpm lint           # ESLint check
-pnpm lint:fix       # ESLint fix
-pnpm format         # Prettier + cargo fmt
+pnpm lint           # oxlint check (type-aware)
+pnpm lint:fix       # oxlint fix
+pnpm format         # oxfmt + cargo fmt
 
 # Type checking
 pnpm typecheck      # TypeScript + generated types validation
@@ -45,7 +45,7 @@ docker compose -f docker-compose-prod.yml up --build   # Production
 ## Code Style
 
 - Rust: `cargo fmt` for formatting, `clippy` for linting
-- TypeScript: Prettier for formatting, ESLint for linting (with `eslint --fix` for auto-fixing)
+- TypeScript: oxfmt for formatting (`packages/frontend/.oxfmtrc.json`), oxlint for linting (`packages/frontend/.oxlintrc.json`, with `oxlint --fix` for auto-fixing)
 - Always include brief doc comments for each function and struct on the module root. Callbacks and inner functions can omit comments if obvious.
 - Use a blank line between functions and struct definitions for readability. When modifying code, insert these where missing, but don't touch unrelated code.
 

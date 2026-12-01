@@ -6,10 +6,10 @@
     "dev": "dotenv -e ../../.env -- next dev",
     "build": "dotenv -e ../../.env -- next build",
     "start": "dotenv -e ../../.env -- next start",
-    "lint": "eslint ..",
-    "lint:fix": "eslint .. --ext .js,.ts,.tsx --fix",
-    "format": "prettier --write --list-different \"**/*.{js,ts,ts,tsx,md,json}\"",
-    "format:check": "prettier --check \"**/*.{js,ts,ts,tsx,md,json}\"",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf .next node_modules && pnpm install",
     "precommit": "pnpm typecheck && pnpm lint && pnpm format && git add .. && echo '\n🤩  Pre-commit checks completed! 🤩'"
@@ -26,7 +26,6 @@
     "sonner": "^2.0.7"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.1.6",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^20.19.32",
     "@types/react": "^19.2.13",
@@ -34,13 +33,9 @@
     "@types/react-transition-group": "^4.4.12",
     "dotenv": "^17.2.4",
     "dotenv-cli": "^10.0.0",
-    "eslint": "^9.39.2",
-    "eslint-config-next": "16.1.6",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "prettier": "^3.8.1",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"
   }
