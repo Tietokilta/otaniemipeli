@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  // Ported from eslint-config-next 16 (core-web-vitals + typescript). Only the
-  // rules those presets enabled are on, with the same severities.
+  // Ported from eslint-config-next 16 (core-web-vitals + typescript), with the
+  // same severities, except rules oxlint lacks: react/no-deprecated (partly
+  // replaced by react/no-unsafe below), react/require-render-return,
+  // react/jsx-uses-react, react/jsx-uses-vars and the react-hooks
+  // component-hook-factories, config and gating rules.
+  // typeAware + typeCheck run the TypeScript type check inside oxlint; no
+  // type-aware lint rule (such as typescript/no-deprecated) is enabled.
   "plugins": ["nextjs", "typescript", "react", "import", "jsx-a11y"],
   "categories": {
     "correctness": "off"
@@ -59,6 +64,11 @@
     "react/no-render-return-value": "error",
     "react/no-string-refs": "error",
     "react/no-unescaped-entities": "error",
+    // Replaces react/no-deprecated, which oxlint lacks, for deprecated class
+    // lifecycle methods. Removed APIs such as ReactDOM.render fail the type
+    // check against the React 19 types instead. Deprecated prop types and
+    // other React 16-era APIs are not covered.
+    "react/no-unsafe": ["error", { "checkAliases": true }],
 
     // === React hooks and React Compiler ===
     // react-hooks/set-state-in-effect stays off:
