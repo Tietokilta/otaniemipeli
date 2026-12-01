@@ -122,7 +122,7 @@ export default function Page({
         <TimeSince timestamp={gameData.game.start_time} />
       </div>
       {process.env.NODE_ENV === "development" && (
-        // eslint-disable-next-line @next/next/no-img-element
+        // oxlint-disable-next-line nextjs/no-img-element
         <img
           alt="background"
           src="https://placecats.com/1920/1080"
